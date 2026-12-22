@@ -310,7 +310,7 @@ footer{padding-top:13px;color:#789095;font-size:9px;letter-spacing:1.4px}
 </head>
 <body>
 <main class="wrap">
-<div class="topline"><span>Marriage Biodata</span><div class="top-actions"><button class="photo-download" type="button" onclick="createBiodataPdf('download')">↓ Download PDF</button><button class="photo-download" type="button" onclick="createBiodataPdf('open')">↗ Preview PDF</button></div></div>
+<div class="topline"><span>Marriage Biodata</span><div class="top-actions"><button class="photo-download" type="button" onclick="downloadProfilePhoto()">↓ Download photo</button><button class="photo-download" type="button" onclick="createBiodataPdf('download')">↓ Download PDF</button><button class="photo-download" type="button" onclick="createBiodataPdf('open')">↗ Preview PDF</button></div></div>
 <header class="hero">
  <div class="hero-content"><div class="eyebrow">A little about me</div><h1>Anand Babu <em>P</em></h1><p class="sub">Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.</p>
  <div class="hero-meta"><span class="pill">Bengaluru · Karnataka</span><span class="pill">Hindu · Balija Naidu</span><span class="pill">Widower · Second marriage</span></div>
@@ -367,30 +367,30 @@ footer{padding-top:13px;color:#789095;font-size:9px;letter-spacing:1.4px}
 <script>
 function createBiodataPdf(action){
  if(!window.pdfMake){alert('PDF generator is still loading. Please try again in a moment.');return;}
- const navy='#142747',teal='#238C86',gold='#D9B873',muted='#64748B';
+ const navy='#153440',teal='#067A7E',gold='#A8D7D1',muted='#62747B';
  const section=(s)=>({text:s.toUpperCase(),style:'section'});
  const row=(a,b)=>[{text:a,style:'label'},{text:b,style:'value'}];
  const doc={
-  pageSize:'A4',pageMargins:[30,27,30,27],
+  pageSize:'A4',pageMargins:[32,28,32,28],
   content:[
-   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,9,0,9]}]]},layout:'noBorders'},
+   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,12,0,12]}]]},layout:'noBorders'},
    {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,7,0,0]},
    section('Personal details'),
    {table:{widths:[145,'*'],body:[
     row('Date of birth','04 April 1989'),row('Birth time','3:30 AM'),row('Height','5 feet 9 inches'),
     row('Native place','Bengaluru, Karnataka'),row('Religion / Community','Hindu – Balija Naidu'),
     row('Mother tongue','Telugu'),row('Marital status','Widower – seeking a second marriage'),row('Health','Hypertension')
-   ]},layout:'lightHorizontalLines'},
+   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
    section('Astrology & languages'),
    {table:{widths:[145,'*'],body:[
     row('Horoscope / Rashi','Aquarius'),row('Star / Nakshatra','Purattadhi'),
     row('Languages known','Kannada, Telugu, Tamil, English, Hindi (Intermediate)')
-   ]},layout:'lightHorizontalLines'},
+   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
    section('Family background'),
    {table:{widths:[145,'*'],body:[
     row('Father','Pandurangan R – Business'),row('Mother','Geetha P – Homemaker · +91 8618317910'),
     row('Elder sister','Married; has one son'),row('Younger brother','Married; has one son')
-   ]},layout:'lightHorizontalLines'},
+   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
    section('Education & professional background'),
    {table:{widths:[145,'*'],body:[
     row('Profession','Azure Cloud Platform & AI Engineer'),
@@ -399,22 +399,22 @@ function createBiodataPdf(action){
     row('Education','Bachelor of Computer Application – Dr. C. V. Raman University'),
     row('Diploma','Electronics & Communication – Nadgir Day and Evening Polytechnic'),
     row('Interests','Biking and bike rides')
-   ]},layout:'lightHorizontalLines'},
+   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
    section('A personal note'),
-   {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[9,8,9,8],fillColor:'#F8F5ED'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
+   {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[9,8,9,8],fillColor:'#F0F5F4'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
    {text:'PERSONAL & CONFIDENTIAL',alignment:'center',fontSize:6,color:muted,characterSpacing:1,margin:[0,5,0,0]}
   ],
   styles:{
-   hero:{fontSize:19,bold:true,color:'#FFFFFF',alignment:'center',characterSpacing:1.1},
-   heroSub:{fontSize:7,color:'#D8E8EF',alignment:'center',characterSpacing:1.4,margin:[0,5,0,0]},
-   intro:{fontSize:7.5,color:'#64748B',italics:true,alignment:'center'},
-   section:{fontSize:8.5,bold:true,color:teal,characterSpacing:1.2,margin:[0,7,0,3]},
-   label:{fontSize:7,bold:true,color:navy,margin:[2.5,4,2.5,4]},
-   value:{fontSize:7.4,color:'#26384A',margin:[5,5,5,5]},
-   note:{fontSize:7.4,color:'#35465A',lineHeight:1.15}
+   hero:{fontSize:20,bold:true,color:'#FFFFFF',alignment:'left',characterSpacing:.4},
+   heroSub:{fontSize:7,color:'#A8D7D1',alignment:'left',characterSpacing:1.2,margin:[0,5,0,0]},
+   intro:{fontSize:8,color:'#62747B',italics:true,alignment:'left'},
+   section:{fontSize:9,bold:true,color:teal,characterSpacing:.8,margin:[0,9,0,4],decoration:'underline',decorationColor:'#DCE5E6'},
+   label:{fontSize:7.2,bold:true,color:navy,margin:[2.5,4,2.5,4]},
+   value:{fontSize:7.5,color:'#294D58',margin:[5,5,5,5]},
+   note:{fontSize:7.4,color:'#526A74',lineHeight:1.15}
   },
   defaultStyle:{font:'Roboto'},
-  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  '+currentPage+' / '+pageCount,fontSize:6,color:muted,alignment:'right',margin:[0,6,30,0]})
+  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  PERSONAL & CONFIDENTIAL  ·  '+currentPage+' / '+pageCount,fontSize:6,color:muted,alignment:'right',margin:[0,6,30,0]})
  };
  const pdf=pdfMake.createPdf(doc);
  if(action==='open') pdf.open(); else pdf.download('Anand_Babu_P_Marriage_Biodata_Updated.pdf');
