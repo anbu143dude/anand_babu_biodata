@@ -440,15 +440,15 @@ footer{font-size:10px}
 function createBiodataPdf(action){
  if(!window.pdfMake){alert('PDF generator is still loading. Please try again in a moment.');return;}
  const navy='#203C46',teal='#087D78',pale='#E8F2EF',line='#C9DAD5',muted='#5D7076';
- const section=(s)=>({table:{widths:['*'],body:[[{text:s.toUpperCase(),fontSize:10.5,bold:true,color:teal,fillColor:pale,margin:[4,4,4,4]}]]},layout:'noBorders',margin:[0,4,0,2]});
+ const section=(s)=>({table:{widths:['*'],body:[[{text:s.toUpperCase(),fontSize:10.5,bold:true,color:teal,fillColor:pale,margin:[4,4,4,4]}]]},layout:'noBorders',margin:[0,3,0,1]});
  const row=(a,b)=>[{text:a,style:'label',fillColor:pale},{text:b,style:'value',fillColor:'#FFFFFF'}];
- const layout={hLineColor:()=>line,vLineColor:()=>line,hLineWidth:()=>0.6,vLineWidth:()=>0.6,paddingLeft:()=>5,paddingRight:()=>5,paddingTop:()=>2,paddingBottom:()=>2};
+ const layout={hLineColor:()=>line,vLineColor:()=>line,hLineWidth:()=>0.6,vLineWidth:()=>0.6,paddingLeft:()=>5,paddingRight:()=>5,paddingTop:()=>1.5,paddingBottom:()=>1.5};
  const doc={
-  pageSize:'A4',pageOrientation:'landscape',pageMargins:[28,16,28,20],
+  pageSize:'A4',pageOrientation:'landscape',pageMargins:[30,20,30,24],
   content:[
    {text:'ANAND BABU P',style:'hero',alignment:'center',margin:[0,0,0,2]},
    {text:'MARRIAGE BIODATA',style:'heroSub',alignment:'center',margin:[0,0,0,3]},
-   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',alignment:'center',margin:[0,0,0,7]},
+   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',alignment:'center',margin:[0,0,0,4]},
    section('Personal details'),
    {table:{widths:[155,'*',155,'*'],body:[
     [{text:'Name',style:'label',fillColor:pale},{text:'Anand Babu P',style:'value'},{text:'Date of birth',style:'label',fillColor:pale},{text:'04 April 1989',style:'value'}],
