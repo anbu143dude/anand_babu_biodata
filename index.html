@@ -43,13 +43,54 @@ footer{text-align:center;color:#829087;font-size:9px;letter-spacing:.18em;paddin
 @media(max-width:760px){.hero-content{max-width:100%;padding-right:80px}.hero-portrait-wrap{right:12px;width:112px;height:112px;opacity:.98}.hero-portrait{width:94px;height:94px;border-width:3px}}
 @media(max-width:420px){.hero-content{padding-right:55px}.hero-portrait-wrap{right:4px;width:82px;height:82px}.hero-portrait{width:68px;height:68px;border-width:2px}.hero .sub{max-width:100%}}
 
+
+/* Traditional Indian biodata finish — retains the ivory, teal and gold palette */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+body{background:radial-gradient(circle at 50% 0%,#fffdf7 0,#f7f8f5 62%);font-family:'DM Sans',sans-serif}
+body:before{opacity:.18;background-image:radial-gradient(circle at center,#b88735 1px,transparent 1.3px),radial-gradient(circle at center,#187d73 .7px,transparent 1px);background-size:42px 42px,84px 84px}
+.wrap{position:relative}
+.topline{justify-content:center;gap:22px;letter-spacing:.13em}
+.topline span:last-child{font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.08em;color:var(--gold)}
+.hero{border:3px double #c5a46a;border-radius:10px;background:linear-gradient(135deg,#fffdf8 0%,#f2f8f4 58%,#fffaf0 100%);box-shadow:0 12px 34px #344b3d10;min-height:300px}
+.hero:after{width:280px;height:280px;border:1px solid #b8873545;box-shadow:0 0 0 9px #b887350b,0 0 0 18px #187d7308;animation:none}
+.hero:before{content:"❖";right:4%;top:9%;font-size:19px;color:#b88735;animation:none}
+.eyebrow{letter-spacing:.2em}
+.hero h1,.section-head h2{font-family:'Cormorant Garamond','Playfair Display',serif}
+.hero h1{font-size:clamp(42px,6.5vw,72px);letter-spacing:0}
+.hero-portrait-wrap{background:radial-gradient(circle,#f8f0dc 0 55%,#b8873540 56% 65%,#187d7320 66% 100%);border:1px solid #b8873570;box-shadow:0 0 0 5px #fff9,0 0 0 7px #b8873540}
+.hero-portrait{border:4px solid #fffaf0;outline:1px solid #b8873580}
+.photo-download{border-radius:5px;border-color:#c7ad7c;background:#fffdf7}
+.section-head{margin-top:32px;padding-bottom:8px;border-bottom:1px solid #d9c79f;position:relative}
+.section-head:after{content:"✥";position:absolute;right:0;bottom:-10px;background:var(--bg);padding-left:8px;color:#b88735;font-size:14px}
+.section-head h2{font-size:29px}
+.card{border:1px solid #dfd4bc;border-radius:8px;background:linear-gradient(145deg,#fffefa,#fbfcf8);box-shadow:0 5px 17px #54472a0a}
+.card:hover{transform:translateY(-2px);border-color:#c5a46a;box-shadow:0 9px 22px #54472a12}
+.card h3{letter-spacing:.13em}
+.person{border:1px solid #e1d5bd;border-radius:7px;background:#fffdf8}
+.pill,.chip{border-radius:5px}
+.pill{border-color:#ddcfb3;background:#fffdf8}
+.chip{border-color:#c9dcd2;background:#f2f7f3}
+.note{border-left:3px double #b88735;border-radius:2px;background:#fbf7ed}
+.btn{border-radius:6px}
+.btn.primary{background:linear-gradient(110deg,#a77b31,#d7b978)}
+.btn.ghost{border-color:#c7ad7c;background:#fffdf8}
+footer{letter-spacing:.2em}
+@media(max-width:700px){
+ .topline{gap:8px;flex-wrap:wrap}
+ .topline span:last-child{font-size:15px}
+ .hero{border-radius:8px;min-height:235px}
+ .hero h1{font-size:clamp(37px,10vw,50px)}
+ .section-head h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 </head>
 <body>
 <main class="wrap">
-<div class="topline"><span>Personal profile · Marriage biodata</span><span>✦ A new chapter</span></div>
+<div class="topline"><span>Traditional marriage biodata</span><span>॥ शुभमस्तु ॥</span></div>
 <header class="hero">
  <div class="hero-content"><div class="eyebrow">A little about me</div><h1>Anand Babu <em>P</em></h1><p class="sub">Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.</p>
  <div class="hero-meta"><span class="pill">Bengaluru · Karnataka</span><span class="pill">Hindu · Balija Naidu</span><span class="pill">Widower · Second marriage</span></div>
