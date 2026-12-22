@@ -112,17 +112,25 @@ footer{letter-spacing:.2em}
  .hero-portrait{width:150px;height:180px}
 }
 
-</style>
+
+/* Keep the full-resolution photo download accessible in the top header */
+.topline{position:relative;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-photo-download{margin:0;white-space:nowrap;flex-shrink:0}
+@media(max-width:700px){
+ .topline{justify-content:space-between;gap:7px}
+ .top-photo-download{font-size:10px;padding:6px 9px}
+}
+\n</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 </head>
 <body>
 <main class="wrap">
-<div class="topline"><span>Traditional marriage biodata</span><span>॥ शुभमस्तु ॥</span></div>
+<div class="topline"><span>Traditional marriage biodata</span><span>॥ शुभमस्तु ॥</span><button class="photo-download top-photo-download" type="button" onclick="downloadProfilePhoto()">↓ Download full photo</button></div>
 <header class="hero">
  <div class="hero-content"><div class="eyebrow">A little about me</div><h1>Anand Babu <em>P</em></h1><p class="sub">Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.</p>
  <div class="hero-meta"><span class="pill">Bengaluru · Karnataka</span><span class="pill">Hindu · Balija Naidu</span><span class="pill">Widower · Second marriage</span></div>
- <button class="photo-download" type="button" onclick="downloadProfilePhoto()">↓ Download my photo</button></div>
+</div>
  <div class="hero-portrait-wrap"><img class="hero-portrait" src="https://avatars.githubusercontent.com/u/151912807?v=4" alt="Anand Babu profile photo" width="184" height="184" fetchpriority="high"></div>
 </header>
 
@@ -233,14 +241,14 @@ function createBiodataPdf(action){
 
 <script>
 async function downloadProfilePhoto(){
- const url='https://avatars.githubusercontent.com/u/151912807?v=4';
+ const url='https://avatars.githubusercontent.com/u/151912807?v=4&size=1024';
  try{
   const response=await fetch(url,{mode:'cors',cache:'force-cache'});
   if(!response.ok) throw new Error('Photo download failed');
   const blob=await response.blob();
   const objectUrl=URL.createObjectURL(blob);
   const link=document.createElement('a');
-  link.href=objectUrl;link.download='Anand_Babu_Profile_Photo.jpg';
+  link.href=objectUrl;link.download='Anand_Babu_Profile_Photo_Full_Resolution.jpg';
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
  }catch(error){window.open(url,'_blank','noopener');}
