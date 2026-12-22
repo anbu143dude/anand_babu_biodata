@@ -351,6 +351,31 @@ footer{font-size:10px}
  .note{font-size:12px}
 }
 
+
+/* Restore subtle card hover motion in the portfolio-matched theme */
+@media (hover:hover) and (pointer:fine){
+ .card,.person,.edu,.career span{
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+ }
+ .card:hover{
+  transform:translateY(-5px) scale(1.008);
+  border-color:#83b9b0;
+  box-shadow:0 16px 30px rgba(21,52,64,.13);
+  z-index:2;
+ }
+ .person:hover,.edu:hover,.career span:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(21,52,64,.09);
+ }
+}
+@media (hover:none){
+ .card:hover,.person:hover,.edu:hover,.career span:hover{transform:none;box-shadow:inherit}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.person,.edu,.career span{transition:none!important}
+ .card:hover,.person:hover,.edu:hover,.career span:hover{transform:none!important}
+}
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
