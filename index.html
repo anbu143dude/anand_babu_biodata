@@ -101,10 +101,10 @@ function createBiodataPdf(action){
  const section=(s)=>({text:s.toUpperCase(),style:'section'});
  const row=(a,b)=>[{text:a,style:'label'},{text:b,style:'value'}];
  const doc={
-  pageSize:'A4',pageMargins:[42,42,42,42],
+  pageSize:'A4',pageMargins:[30,27,30,27],
   content:[
-   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,17,0,17]}]]},layout:'noBorders'},
-   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,13,0,2]},
+   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,9,0,9]}]]},layout:'noBorders'},
+   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,7,0,0]},
    section('Personal details'),
    {table:{widths:[145,'*'],body:[
     row('Date of birth','04 April 1989'),row('Birth time','3:30 AM'),row('Height','5 feet 9 inches'),
@@ -132,19 +132,19 @@ function createBiodataPdf(action){
    ]},layout:'lightHorizontalLines'},
    section('A personal note'),
    {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[9,8,9,8],fillColor:'#F8F5ED'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
-   {text:'PERSONAL & CONFIDENTIAL',alignment:'center',fontSize:7,color:muted,characterSpacing:1.2,margin:[0,15,0,0]}
+   {text:'PERSONAL & CONFIDENTIAL',alignment:'center',fontSize:6,color:muted,characterSpacing:1,margin:[0,5,0,0]}
   ],
   styles:{
-   hero:{fontSize:23,bold:true,color:'#FFFFFF',alignment:'center',characterSpacing:1.1},
-   heroSub:{fontSize:8,color:'#D8E8EF',alignment:'center',characterSpacing:1.4,margin:[0,5,0,0]},
-   intro:{fontSize:9,color:'#64748B',italics:true,alignment:'center'},
-   section:{fontSize:10,bold:true,color:teal,characterSpacing:1.2,margin:[0,13,0,6]},
-   label:{fontSize:8,bold:true,color:navy,margin:[5,5,5,5]},
-   value:{fontSize:8.5,color:'#26384A',margin:[5,5,5,5]},
-   note:{fontSize:8.5,color:'#35465A',lineHeight:1.35}
+   hero:{fontSize:19,bold:true,color:'#FFFFFF',alignment:'center',characterSpacing:1.1},
+   heroSub:{fontSize:7,color:'#D8E8EF',alignment:'center',characterSpacing:1.4,margin:[0,5,0,0]},
+   intro:{fontSize:7.5,color:'#64748B',italics:true,alignment:'center'},
+   section:{fontSize:8.5,bold:true,color:teal,characterSpacing:1.2,margin:[0,7,0,3]},
+   label:{fontSize:7,bold:true,color:navy,margin:[2.5,4,2.5,4]},
+   value:{fontSize:7.4,color:'#26384A',margin:[5,5,5,5]},
+   note:{fontSize:7.4,color:'#35465A',lineHeight:1.15}
   },
   defaultStyle:{font:'Roboto'},
-  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  '+currentPage+' / '+pageCount,fontSize:7,color:muted,alignment:'right',margin:[0,14,42,0]})
+  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  '+currentPage+' / '+pageCount,fontSize:6,color:muted,alignment:'right',margin:[0,6,30,0]})
  };
  const pdf=pdfMake.createPdf(doc);
  if(action==='open') pdf.open(); else pdf.download('Anand_Babu_P_Marriage_Biodata_Updated.pdf');
