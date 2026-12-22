@@ -443,16 +443,16 @@ function createBiodataPdf(action){
  const section=(s)=>({text:s.toUpperCase(),style:'section'});
  const row=(a,b)=>[{text:a,style:'label'},{text:b,style:'value'}];
  const doc={
-  pageSize:'A4',pageMargins:[32,28,32,28],
+  pageSize:'A4',pageMargins:[30,22,30,24],
   content:[
-   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,12,0,12]}]]},layout:'noBorders'},
-   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,7,0,0]},
+   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,8,0,8]}]]},layout:'noBorders'},
+   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,4,0,0]},
    section('Personal details'),
    {table:{widths:[145,'*'],body:[
     row('Date of birth','04 April 1989'),row('Birth time','3:30 AM'),row('Height','5 feet 9 inches'),
     row('Native place','Bengaluru, Karnataka'),row('Religion / Community','Hindu – Balija Naidu'),
     row('Mother tongue','Telugu'),row('Marital status','Widower – seeking a second marriage'),row('Health','Hypertension')
-   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
+   ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>1.5,paddingBottom:()=>1.5}},
    section('Astrology & languages'),
    {table:{widths:[145,'*'],body:[
     row('Horoscope / Rashi','Aquarius'),row('Star / Nakshatra','Purattadhi'),
@@ -473,20 +473,20 @@ function createBiodataPdf(action){
     row('Interests','Biking and bike rides')
    ]},layout:{hLineColor:()=> '#DCE5E6',vLineColor:()=> '#FFFFFF',hLineWidth:()=>0.5,paddingLeft:()=>6,paddingRight:()=>6,paddingTop:()=>3,paddingBottom:()=>3}},
    section('A personal note'),
-   {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[9,8,9,8],fillColor:'#F0F5F4'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
+   {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[6,7,6,7],fillColor:'#F0F5F4'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
    {text:'PERSONAL & CONFIDENTIAL',alignment:'center',fontSize:7,color:muted,characterSpacing:1,margin:[0,5,0,0]}
   ],
   styles:{
-   hero:{fontSize:22,bold:true,color:'#FFFFFF',alignment:'left',characterSpacing:.4},
-   heroSub:{fontSize:8,color:'#A8D7D1',alignment:'left',characterSpacing:1.2,margin:[0,5,0,0]},
-   intro:{fontSize:9,color:'#62747B',italics:true,alignment:'left'},
-   section:{fontSize:10.5,bold:true,color:teal,characterSpacing:.8,margin:[0,9,0,4],decoration:'underline',decorationColor:'#DCE5E6'},
-   label:{fontSize:8.5,bold:true,color:navy,margin:[2.5,4,2.5,4]},
-   value:{fontSize:9,color:'#294D58',margin:[5,5,5,5]},
-   note:{fontSize:8.8,color:'#526A74',lineHeight:1.15}
+   hero:{fontSize:21,bold:true,color:'#FFFFFF',alignment:'left',characterSpacing:.4},
+   heroSub:{fontSize:7.5,color:'#A8D7D1',alignment:'left',characterSpacing:1.2,margin:[0,5,0,0]},
+   intro:{fontSize:8.5,color:'#62747B',italics:true,alignment:'left'},
+   section:{fontSize:9.5,bold:true,color:teal,characterSpacing:.8,margin:[0,5,0,2],decoration:'underline',decorationColor:'#DCE5E6'},
+   label:{fontSize:8,bold:true,color:navy,margin:[1,4,1,4]},
+   value:{fontSize:8.6,color:'#294D58',margin:[2,5,2,5]},
+   note:{fontSize:8.2,color:'#526A74',lineHeight:1.15}
   },
   defaultStyle:{font:'Roboto'},
-  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  PERSONAL & CONFIDENTIAL  ·  '+currentPage+' / '+pageCount,fontSize:7,color:muted,alignment:'right',margin:[0,6,30,0]})
+  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  PERSONAL & CONFIDENTIAL  ·  '+currentPage+' / '+pageCount,fontSize:6.5,color:muted,alignment:'right',margin:[0,3,30,0]})
  };
  const pdf=pdfMake.createPdf(doc);
  if(action==='open') pdf.open(); else pdf.download('Anand_Babu_P_Marriage_Biodata_Updated.pdf');
