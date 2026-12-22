@@ -35,6 +35,8 @@ footer{text-align:center;color:#8190a5;font-size:10px;letter-spacing:.2em;paddin
 @media(max-width:420px){.facts{grid-template-columns:1fr}.fact.full{grid-column:auto}.topline{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -85,10 +87,68 @@ footer{text-align:center;color:#8190a5;font-size:10px;letter-spacing:.2em;paddin
 
 <div class="section-head reveal"><h2>A personal note</h2><p>Shared with openness and respect</p></div>
 <div class="cards reveal"><article class="card wide"><div class="note">My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.</div></article></div>
-<div class="actions reveal"><a class="btn primary" href="./Anand_Babu_P_Marriage_Biodata.pdf" download>↓ Download biodata PDF</a><a class="btn ghost" href="./Anand_Babu_P_Marriage_Biodata.pdf" target="_blank" rel="noopener">↗ View PDF</a></div>
+<div class="actions reveal"><button class="btn primary" type="button" onclick="createBiodataPdf('download')">↓ Download updated biodata PDF</button><button class="btn ghost" type="button" onclick="createBiodataPdf('open')">↗ Preview PDF</button></div>
 <footer>PERSONAL &amp; CONFIDENTIAL · ANAND BABU P</footer>
 </main>
 <script>
 (function(){const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){items.forEach(x=>x.classList.add('visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(x=>io.observe(x))})();
 </script>
+
+<script>
+function createBiodataPdf(action){
+ if(!window.pdfMake){alert('PDF generator is still loading. Please try again in a moment.');return;}
+ const navy='#142747',teal='#238C86',gold='#D9B873',muted='#64748B';
+ const section=(s)=>({text:s.toUpperCase(),style:'section'});
+ const row=(a,b)=>[{text:a,style:'label'},{text:b,style:'value'}];
+ const doc={
+  pageSize:'A4',pageMargins:[42,42,42,42],
+  content:[
+   {table:{widths:['*'],body:[[{stack:[{text:'ANAND BABU P',style:'hero'},{text:'MARRIAGE BIODATA  ·  A NEW CHAPTER',style:'heroSub'}],fillColor:navy,margin:[0,17,0,17]}]]},layout:'noBorders'},
+   {text:'Grounded in family values, driven by technology, and looking forward to a meaningful new beginning.',style:'intro',margin:[0,13,0,2]},
+   section('Personal details'),
+   {table:{widths:[145,'*'],body:[
+    row('Date of birth','04 April 1989'),row('Birth time','3:30 AM'),row('Height','5 feet 9 inches'),
+    row('Native place','Bengaluru, Karnataka'),row('Religion / Community','Hindu – Balija Naidu'),
+    row('Mother tongue','Telugu'),row('Marital status','Widower – seeking a second marriage'),row('Health','Hypertension')
+   ]},layout:'lightHorizontalLines'},
+   section('Astrology & languages'),
+   {table:{widths:[145,'*'],body:[
+    row('Horoscope / Rashi','Aquarius'),row('Star / Nakshatra','Purattadhi'),
+    row('Languages known','Kannada, Telugu, Tamil, English, Hindi (Intermediate)')
+   ]},layout:'lightHorizontalLines'},
+   section('Family background'),
+   {table:{widths:[145,'*'],body:[
+    row('Father','Pandurangan R – Business'),row('Mother','Geetha P – Homemaker'),
+    row('Elder sister','Married; has one son'),row('Younger brother','Married; has one son')
+   ]},layout:'lightHorizontalLines'},
+   section('Education & professional background'),
+   {table:{widths:[145,'*'],body:[
+    row('Profession','Azure Cloud Platform & AI Engineer'),
+    row('Current organisation','VDart Digital (Client: ALDAR)'),
+    row('Previous organisations','KPIT and Kyndryl'),
+    row('Education','Bachelor of Computer Application – Dr. C. V. Raman University'),
+    row('Diploma','Electronics & Communication – Nadgir Day and Evening Polytechnic'),
+    row('Interests','Biking and bike rides')
+   ]},layout:'lightHorizontalLines'},
+   section('A personal note'),
+   {table:{widths:['*'],body:[[{text:'My first wife passed away by suicide following a struggle with depression. I am now open to beginning a new chapter through a second marriage.',style:'note',margin:[9,8,9,8],fillColor:'#F8F5ED'}]]},layout:{hLineColor:()=>gold,vLineColor:()=>gold}},
+   {text:'PERSONAL & CONFIDENTIAL',alignment:'center',fontSize:7,color:muted,characterSpacing:1.2,margin:[0,15,0,0]}
+  ],
+  styles:{
+   hero:{fontSize:23,bold:true,color:'#FFFFFF',alignment:'center',characterSpacing:1.1},
+   heroSub:{fontSize:8,color:'#D8E8EF',alignment:'center',characterSpacing:1.4,margin:[0,5,0,0]},
+   intro:{fontSize:9,color:'#64748B',italics:true,alignment:'center'},
+   section:{fontSize:10,bold:true,color:teal,characterSpacing:1.2,margin:[0,13,0,6]},
+   label:{fontSize:8,bold:true,color:navy,margin:[5,5,5,5]},
+   value:{fontSize:8.5,color:'#26384A',margin:[5,5,5,5]},
+   note:{fontSize:8.5,color:'#35465A',lineHeight:1.35}
+  },
+  defaultStyle:{font:'Roboto'},
+  footer:(currentPage,pageCount)=>({text:'ANAND BABU P  ·  '+currentPage+' / '+pageCount,fontSize:7,color:muted,alignment:'right',margin:[0,14,42,0]})
+ };
+ const pdf=pdfMake.createPdf(doc);
+ if(action==='open') pdf.open(); else pdf.download('Anand_Babu_P_Marriage_Biodata_Updated.pdf');
+}
+</script>
+
 </body></html>
